@@ -1,14 +1,11 @@
+
 <?php
-$host = "localhost";
-$user = "root";
-$password = "";
-$database = "note";
+$dsn = "mysql:host=localhost;dbname=note;charset=utf8mb4";
 
-$conn = mysqli_connect($host, $user, $password, $database);
-
-if (!$conn) {
-    die("Erreur de connexion : " . mysqli_connect_error());
+try {
+    $pdo = new PDO($dsn, "root", "");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Erreur de connexion : " . $e->getMessage());
 }
-
-echo "Connexion réussie à la base de données note !";
 ?>
